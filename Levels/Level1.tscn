@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bvjrhf2kcuexj"]
+
+[ext_resource type="PackedScene" uid="uid://qm1idynrmsf6" path="res://Entities/Enemies/Enemy1.tscn" id="1_w77jt"]
+
+[node name="Level1" type="Node2D" unique_id=1375809545]
+
+[node name="Enemy1" parent="." unique_id=998303081 instance=ExtResource("1_w77jt")]
+
+[editable path="Enemy1"]

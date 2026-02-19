@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://qm1idynrmsf6"]
+
+[ext_resource type="Script" uid="uid://dqnq46nfcs4eu" path="res://Entities/Enemies/enemy_1.gd" id="1_bh75e"]
+
+[node name="Enemy1" type="Node2D" unique_id=998303081]
+script = ExtResource("1_bh75e")
+
+[node name="Current" type="Label" parent="." unique_id=1436415676]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Timer" type="Timer" parent="." unique_id=738968597]
+autostart = true
+
+[node name="CurrentWord" type="Label" parent="." unique_id=1997789352]
+offset_left = 80.0
+offset_top = 41.0
+offset_right = 120.0
+offset_bottom = 64.0
+
+[node name="WordsLabel" type="Label" parent="." unique_id=2113324119]
+offset_left = 128.0
+offset_top = 78.0
+offset_right = 168.0
+offset_bottom = 101.0
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
