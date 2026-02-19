@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://biwogb4dj3oc0"]
+
+[ext_resource type="Script" uid="uid://bo5bgmyer82vm" path="res://Levels/end_screen.gd" id="1_4a4nl"]
+
+[node name="EndScreen" type="Node2D" unique_id=37929304]
+script = ExtResource("1_4a4nl")
+
+[node name="Label" type="Label" parent="." unique_id=258799817]
+offset_right = 355.0
+offset_bottom = 238.0
+text = "END"

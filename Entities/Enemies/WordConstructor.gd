@@ -1,4 +1,7 @@
-extends Node2D
+
+class_name WordConstructor
+extends EndScreen
+
 
 @onready var timer = $Timer
 @onready var words = []
@@ -7,28 +10,39 @@ extends Node2D
 var word_list: Array = ["hello", "world", "cat", "town", "godot"]
 
 @onready var frontWord = null
+@onready var lastWord = null
 @onready var frontWordIndex = 0
 
+
 func update_labels():
-	print("hi")
+	
 	
 	if words:
-	
 		$CurrentWord.text = frontWord.substr(frontWordIndex)
 		$WordsLabel.text = ""
-		print(words)
+		
 		for c in words:
 			$WordsLabel.text += c + " "
+		
+		# For the actual first labelled enemy:
+		var enemy = get_parent().get_node("Enemies").get_child(0)
+		enemy.get_node("Label").text = frontWord.substr(frontWordIndex)
 	else:
 		$CurrentWord.text = ""
 		$WordsLabel.text = ""
 
 func destroy_word():
 	destroyedWord = words.pop_front()
+	
+	# destroys actual label on screen
+	get_parent().get_child(1).get_child(0).queue_free()
+	
 	if words:
 		frontWord = words[0]
+		lastWord = words[len(words) - 1]
 	update_labels()
 	frontWordIndex = 0
+	score += 1
 	
 func rand_pos() -> Array:
 	# Returns an x,y list where the x is randomized of the size
@@ -41,13 +55,14 @@ func rand_pos() -> Array:
 	
 func spawn_word() -> void:
 	var randPos = rand_pos()
-	var enemy = Enemy.new_enemy(frontWord, 50.0, len(frontWord), randPos)
-	add_child(enemy)
+	var enemy = Enemy.new_enemy(lastWord, 2, len(lastWord), randPos)
+	get_parent().get_child(1).add_child(enemy)
 
 func _on_timer_timeout() -> void:
 	words.append(word_list.pick_random())
 	if (words):
 		frontWord = words[0]
+		lastWord = words[len(words) - 1]
 	spawn_word()
 	update_labels()
 	numberOfWords -= 1
