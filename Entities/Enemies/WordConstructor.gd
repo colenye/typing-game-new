@@ -29,11 +29,26 @@ func destroy_word():
 		frontWord = words[0]
 	update_labels()
 	frontWordIndex = 0
+	
+func rand_pos() -> Array:
+	# Returns an x,y list where the x is randomized of the size
+	# of the x viewport and y is constant
+	var viewport_size = get_viewport().get_visible_rect().size
+	randomize()
+	var x = randf_range(0, viewport_size.x)
+	var y = 5
+	return [x,y]
+	
+func spawn_word() -> void:
+	var randPos = rand_pos()
+	var enemy = Enemy.new_enemy(frontWord, 50.0, len(frontWord), randPos)
+	add_child(enemy)
 
 func _on_timer_timeout() -> void:
 	words.append(word_list.pick_random())
 	if (words):
 		frontWord = words[0]
+	spawn_word()
 	update_labels()
 	numberOfWords -= 1
 

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cieej3u2iv7bt"]
+
+[ext_resource type="Script" uid="uid://xkeinvyisfvw" path="res://Entities/Enemies/enemy.gd" id="1_ttlo4"]
+
+[node name="Enemy" type="Node2D" unique_id=1538313868]
+script = ExtResource("1_ttlo4")
+
+[node name="Label" type="Label" parent="." unique_id=173975308]
+offset_right = 111.0
+offset_bottom = 48.0

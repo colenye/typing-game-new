@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://qm1idynrmsf6"]
 
-[ext_resource type="Script" uid="uid://dqnq46nfcs4eu" path="res://Entities/Enemies/enemy_1.gd" id="1_bh75e"]
+[ext_resource type="Script" uid="uid://dqnq46nfcs4eu" path="res://Entities/Enemies/WordConstructor.gd" id="1_bh75e"]
 
-[node name="Enemy1" type="Node2D" unique_id=998303081]
+[node name="WordConstructor" type="Node2D" unique_id=998303081]
 script = ExtResource("1_bh75e")
 
 [node name="Current" type="Label" parent="." unique_id=1436415676]
